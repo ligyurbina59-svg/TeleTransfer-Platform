@@ -1,0 +1,27 @@
+ANDROID24CREATOR — Universal AI AppBuilder v0.1
+MN24 LABS · Prototipo offline
+
+Archivos:
+- ANDROID24CREATOR_APPBUILDER_v0.1.html  ← appweb completa (abrir en Chrome / navegador)
+
+Cómo usar como appweb:
+1. Abre el HTML en Chrome (Android, PC o desktop).
+2. Menú → "Añadir a pantalla de inicio" / Install PWA (si el navegador lo ofrece).
+3. Funciona offline (localStorage).
+
+Cómo preparar APK real (recomendado):
+1. Crea un proyecto Capacitor:
+   npm create @capacitor/app
+   o usa un proyecto Vite + Capacitor.
+2. Copia el HTML como index.html (o integra el contenido).
+3. npx cap add android
+4. npx cap sync
+5. Abre android/ en Android Studio y genera APK firmado.
+
+Estado honesto:
+- Interfaz y simulación de AppBuilder, Compute, Engineering Team: IMPLEMENTADO en HTML.
+- Agentes IA reales, backend FastAPI, GPU rental, multi-modelo: PROPUESTO / PENDIENTE.
+- No hay conexión a OpenAI, Claude, proveedores cloud ni pagos.
+- Los APK anteriores del ecosistema MN24 son prototipos de demostración.
+
+Principio: IDEA → SPEC → PLAN → BUILD → TEST → REVIEW → DEPLOY → ITERATE

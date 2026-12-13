@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0e17">
+<meta name="description" content="ANDROID24CREATOR — Universal AI AppBuilder · MN24 LABS">
+<title>ANDROID24CREATOR · MN24 LABS</title>
+<style>
+:root {
+  --bg: #070b12;
+  --panel: #0f1520;
+  --card: #151c2b;
+  --line: #1e2a3d;
+  --accent: #00d4ff;
+  --accent2: #7b5cff;
+  --green: #00e676;
+  --warn: #ffb300;
+  --danger: #ff5252;
+  --text: #e8eef7;
+  --muted: #8b9bb4;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+header {
+  background: linear-gradient(180deg, #0d1422 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 18px 12px;
+  position: sticky; top: 0; z-index: 50;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: grid; place-items: center; font-weight: 800; font-size: 18px;
+  box-shadow: 0 0 20px rgba(0,212,255,.35);
+}
+.brand h1 { font-size: 1.05rem; letter-spacing: .5px; }
+.brand small { color: var(--muted); font-size: .72rem; display: block; }
+.tagline {
+  margin-top: 10px; font-size: .85rem; color: var(--muted);
+}
+.hero {
+  margin: 14px 0 8px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 30% 20%, rgba(0,212,255,.12), transparent 55%),
+              radial-gradient(ellipse at 80% 80%, rgba(123,92,255,.1), transparent 50%),
+              var(--panel);
+  border: 1px solid var(--line);
+}
+.hero h2 {
+  font-size: 1.25rem; margin-bottom: 6px;
+  background: linear-gradient(90deg, var(--accent), #fff 60%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { color: var(--muted); font-size: .88rem; }
+.prompt-box {
+  margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;
+}
+.prompt-box input {
+  flex: 1; min-width: 180px;
+  background: var(--bg); border: 1px solid var(--line);
+  color: var(--text); padding: 12px 14px; border-radius: 10px;
+  font-size: .95rem; outline: none;
+}
+.prompt-box input:focus { border-color: var(--accent); }
+.prompt-box button {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; color: #001018; font-weight: 700;
+  padding: 12px 18px; border-radius: 10px; cursor: pointer;
+}
+.nav {
+  display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 4px;
+  scrollbar-width: none;
+}
+.nav button {
+  flex: 0 0 auto;
+  background: var(--card); border: 1px solid var(--line);
+  color: var(--muted); padding: 8px 14px; border-radius: 999px;
+  font-size: .78rem; cursor: pointer; white-space: nowrap;
+}
+.nav button.active {
+  background: rgba(0,212,255,.15); border-color: var(--accent); color: var(--accent);
+}
+main { padding: 12px 16px 90px; max-width: 920px; margin: 0 auto; }
+.panel { display: none; animation: fade .25s ease; }
+.panel.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px; cursor: pointer;
+  transition: border-color .15s, transform .15s;
+}
+.card:hover, .card:active { border-color: var(--accent); transform: translateY(-2px); }
+.card .icon { font-size: 1.6rem; margin-bottom: 6px; }
+.card strong { display: block; font-size: .9rem; margin-bottom: 4px; }
+.card small { color: var(--muted); font-size: .75rem; }
+.status {
+  display: inline-block; font-size: .65rem; padding: 2px 7px;
+  border-radius: 6px; margin-top: 8px; font-weight: 600;
+}
+.st-sim { background: rgba(255,179,0,.15); color: var(--warn); }
+.st-prop { background: rgba(139,155,180,.15); color: var(--muted); }
+.st-ok { background: rgba(0,230,118,.12); color: var(--green); }
+.section-title {
+  font-size: .95rem; margin: 18px 0 10px; color: var(--accent);
+  display: flex; align-items: center; gap: 8px;
+}
+.chat {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px; min-height: 220px;
+  max-height: 360px; overflow-y: auto; margin-bottom: 10px;
+}
+.msg { margin-bottom: 10px; font-size: .88rem; }
+.msg.user { color: var(--accent); }
+.msg.ai { color: var(--text); }
+.msg .role { font-size: .7rem; color: var(--muted); margin-bottom: 2px; }
+.team-list { list-style: none; }
+.team-list li {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .85rem;
+}
+.badge {
+  font-size: .65rem; padding: 3px 8px; border-radius: 6px;
+  background: rgba(0,212,255,.12); color: var(--accent);
+}
+.footer {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(7,11,18,.95); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); padding: 10px 16px;
+  font-size: .72rem; color: var(--muted); text-align: center;
+}
+.note {
+  background: rgba(255,179,0,.08); border: 1px solid rgba(255,179,0,.25);
+  border-radius: 10px; padding: 10px 12px; font-size: .8rem;
+  color: var(--warn); margin: 12px 0;
+}
+pre {
+  background: #0a1018; border: 1px solid var(--line);
+  border-radius: 8px; padding: 10px; font-size: .75rem;
+  overflow-x: auto; color: #a8d4ff; margin-top: 8px;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn {
+  background: var(--card); border: 1px solid var(--line);
+  color: var(--text); padding: 9px 14px; border-radius: 8px;
+  font-size: .8rem; cursor: pointer;
+}
+.btn.primary { background: rgba(0,212,255,.15); border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">A24</div>
+    <div>
+      <h1>ANDROID24CREATOR</h1>
+      <small>MN24 LABS · Universal AI AppBuilder · v0.1</small>
+    </div>
+  </div>
+  <div class="hero">
+    <h2>What do you want to build today?</h2>
+    <p>Idea → Specification → Plan → Build → Test → Review → Deploy</p>
+    <div class="prompt-box">
+      <input id="prompt" type="text" placeholder="Describe una app, juego, API o servicio..." autocomplete="off">
+      <button id="sendBtn">Enviar a MN24 CORE</button>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-v="home" class="active">Inicio</button>
+    <button data-v="builder">AppBuilder</button>
+    <button data-v="compute">Compute</button>
+    <button data-v="team">Engineering</button>
+    <button data-v="games">Game Studio</button>
+    <button data-v="projects">Proyectos</button>
+    <button data-v="status">Estado</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="panel active">
+    <div class="section-title">🚀 Módulos principales</div>
+    <div class="grid">
+      <div class="card" data-go="builder">
+        <div class="icon">🤖</div>
+        <strong>AI AppBuilder</strong>
+        <small>Crear apps con lenguaje natural</small>
+        <span class="status st-sim">SIMULADO</span>
+      </div>
+      <div class="card" data-go="compute">
+        <div class="icon">☁️</div>
+        <strong>Global Compute</strong>
+        <small>GPU · VPS · Cloud rental</small>
+        <span class="status st-prop">PROPUESTO</span>
+      </div>
+      <div class="card" data-go="team">
+        <div class="icon">👥</div>
+        <strong>AI Engineering Team</strong>
+        <small>12 agentes coordinados</small>
+        <span class="status st-sim">SIMULADO</span>
+      </div>
+      <div class="card" data-go="games">
+        <div class="icon">🎮</div>
+        <strong>Game Studio</strong>
+        <small>Prototipos y videojuegos</small>
+        <span class="status st-sim">SIMULADO</span>
+      </div>
+      <div class="card" data-go="projects">
+        <div class="icon">📁</div>
+        <strong>Workspace</strong>
+        <small>Proyectos y memoria</small>
+        <span class="status st-ok">LOCAL</span>
+      </div>
+      <div class="card" data-go="status">
+        <div class="icon">📊</div>
+        <strong>Estado 90 días</strong>
+        <small>Plan de desarrollo</small>
+        <span class="status st-prop">ROADMAP</span>
+      </div>
+    </div>
+
+    <div class="note">
+      Este es un prototipo offline-first (HTML/JS). Las funciones de IA, cloud y agentes son simuladas.
+      No se afirma integración real con OpenAI, Claude, proveedores de GPU ni despliegue en producción.
+    </div>
+
+    <div class="section-title">🌍 Visión MN24 LABS</div>
+    <p style="font-size:.88rem;color:var(--muted)">
+      Democratizar la creación de software y productos digitales. Convertir ideas en aplicaciones,
+      videojuegos, plataformas y startups mediante un entorno universal asistido por IA.
+    </p>
+  </section>
+
+  <!-- BUILDER -->
+  <section id="builder" class="panel">
+    <div class="section-title">🤖 AI AppBuilder · Vibe Coding</div>
+    <div class="chat" id="chat"></div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="simBuild('app')">Generar App demo</button>
+      <button class="btn" onclick="simBuild('api')">Generar API stub</button>
+      <button class="btn" onclick="simBuild('pwa')">Preparar PWA</button>
+      <button class="btn" onclick="clearChat()">Limpiar</button>
+    </div>
+    <div class="note" style="margin-top:14px">
+      Flujo real requerido: backend FastAPI + adaptadores multi-modelo + memoria persistente (pgvector).
+      Aquí solo se simula la experiencia de conversación y generación de estructura.
+    </div>
+  </section>
+
+  <!-- COMPUTE -->
+  <section id="compute" class="panel">
+    <div class="section-title">☁️ MN24 Global Compute Network</div>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">
+      Marketplace de capacidad de computación (CPU, GPU, VPS, edge). Estado: especificación.
+    </p>
+    <div class="grid">
+      <div class="card"><div class="icon">🖥️</div><strong>CPU / RAM</strong><small>Por hora / mes</small><span class="status st-prop">PROPUESTO</span></div>
+      <div class="card"><div class="icon">🎮</div><strong>GPU Computing</strong><small>Entrenamiento · Inferencia</small><span class="status st-prop">PROPUESTO</span></div>
+      <div class="card"><div class="icon">📦</div><strong>Docker / K8s</strong><small>Contenedores</small><span class="status st-prop">PROPUESTO</span></div>
+      <div class="card"><div class="icon">🔒</div><strong>Aislamiento</strong><small>Seguridad y cifrado</small><span class="status st-prop">PROPUESTO</span></div>
+    </div>
+    <pre>Stack propuesto: Python 3.12 · FastAPI · React · PostgreSQL · Docker · Kubernetes</pre>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="panel">
+    <div class="section-title">👥 MN24 Universal AI Engineering Team</div>
+    <ul class="team-list" id="teamList"></ul>
+    <div class="note">
+      Los agentes colaboran bajo el flujo: IDEA → SPEC → ARCHITECTURE → TASK → DEV → REVIEW → TEST → SECURITY → APPROVAL → RELEASE.
+      Ningún agente puede publicar sin autorización humana.
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games" class="panel">
+    <div class="section-title">🎮 Game Studio AI</div>
+    <div class="grid">
+      <div class="card" onclick="alert('Prototipo local disponible en artefactos anteriores (Cowboy, Nordic, etc.)')">
+        <div class="icon">🤠</div><strong>Cowboy Battles</strong><small>Western · Eastern</small><span class="status st-ok">HTML/APK</span>
+      </div>
+      <div class="card" onclick="alert('Prototipo Nordic Forest / Throne disponible')">
+        <div class="icon">🛡️</div><strong>Nordic Sagas</strong><small>Age 560 · Throne</small><span class="status st-ok">HTML/APK</span>
+      </div>
+      <div class="card">
+        <div class="icon">🌌</div><strong>5D / 7D Layers</strong><small>Progresión narrativa</small><span class="status st-sim">SIMULADO</span>
+      </div>
+      <div class="card">
+        <div class="icon">📱</div><strong>Play Surface</strong><small>Phone · TV · Watch</small><span class="status st-ok">HTML/APK</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="panel">
+    <div class="section-title">📁 Workspace local</div>
+    <ul class="team-list" id="projList"></ul>
+    <div class="btn-row">
+      <button class="btn primary" onclick="addProject()">+ Nuevo proyecto demo</button>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section id="status" class="panel">
+    <div class="section-title">📊 Plan 90 días · ANDROID24CREATOR 0.1</div>
+    <ul class="team-list">
+      <li><span>Fase 1 (1–15): MN24 CORE + workspace + backend</span><span class="badge">PROPUESTO</span></li>
+      <li><span>Fase 2 (16–30): Multi-modelo + memoria + agentes</span><span class="badge">PROPUESTO</span></li>
+      <li><span>Fase 3 (31–45): AppBuilder + Vibe Coding + UX Studio</span><span class="badge">PROPUESTO</span></li>
+      <li><span>Fase 4 (46–60): Robot Devs + Testing + Security</span><span class="badge">PROPUESTO</span></li>
+      <li><span>Fase 5 (61–75): GitHub · Linux · Termux · Android</span><span class="badge">PROPUESTO</span></li>
+      <li><span>Fase 6 (76–90): Integración · pruebas · MVP piloto</span><span class="badge">PROPUESTO</span></li>
+    </ul>
+    <div class="note">
+      Principio operativo: IDEA → SPECIFICATION → PLAN → BUILD → TEST → REVIEW → DEPLOY → ITERATE.<br>
+      Presupuesto prototipo objetivo: ≤ US$100. No se afirma implementación completa ni despliegue real.
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  MN24 LABS · From Earth · Remote · AI · Prototipo local · Sin backend real
+</footer>
+
+<script>
+const KEY = 'a24_creator_v01';
+const ST = JSON.parse(localStorage.getItem(KEY) || '{"projects":[],"chat":[]}');
+
+const agents = [
+  {name:'AI Project Manager', role:'Administra proyectos y tareas'},
+  {name:'AI Software Architect', role:'Diseña arquitecturas'},
+  {name:'AI Frontend Developer', role:'Interfaces React/TS'},
+  {name:'AI Backend Developer', role:'FastAPI · APIs'},
+  {name:'AI Database Engineer', role:'PostgreSQL · pgvector'},
+  {name:'AI Game Developer', role:'Prototipos y mecánicas'},
+  {name:'AI UX/UI Designer', role:'Experiencia y componentes'},
+  {name:'AI QA Engineer', role:'Pruebas y errores'},
+  {name:'AI Cybersecurity', role:'Vulnerabilidades y permisos'},
+  {name:'AI DevOps', role:'Docker · despliegues'},
+  {name:'AI Documentation', role:'Manuales técnicos'},
+  {name:'AI Product Designer', role:'Especificaciones'}
+];
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(ST)); }
+
+function show(v){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(v).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.v===v);
+  });
+  if(v==='team') renderTeam();
+  if(v==='projects') renderProjects();
+  if(v==='builder') renderChat();
+}
+
+document.getElementById('nav').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-v]');
+  if(b) show(b.dataset.v);
+});
+document.querySelectorAll('.card[data-go]').forEach(c=>{
+  c.addEventListener('click', ()=> show(c.dataset.go));
+});
+
+function renderTeam(){
+  const ul = document.getElementById('teamList');
+  ul.innerHTML = agents.map(a=>`
+    <li><span><strong>${a.name}</strong><br><small style="color:var(--muted)">${a.role}</small></span>
+    <span class="badge">SIMULADO</span></li>`).join('');
+}
+
+function renderProjects(){
+  const ul = document.getElementById('projList');
+  if(!ST.projects.length){
+    ul.innerHTML = '<li style="color:var(--muted)">Sin proyectos todavía. Crea uno de demostración.</li>';
+    return;
+  }
+  ul.innerHTML = ST.projects.map((p,i)=>`
+    <li><span><strong>${p.name}</strong><br><small style="color:var(--muted)">${p.type} · ${p.date}</small></span>
+    <span class="badge">${p.status}</span></li>`).join('');
+}
+
+function addProject(){
+  const name = prompt('Nombre del proyecto:', 'MiApp Demo');
+  if(!name) return;
+  ST.projects.unshift({
+    name, type: 'App / Web', status: 'LOCAL',
+    date: new Date().toLocaleDateString('es')
+  });
+  save(); renderProjects();
+}
+
+function renderChat(){
+  const box = document.getElementById('chat');
+  if(!ST.chat.length){
+    box.innerHTML = `<div class="msg ai"><div class="role">MN24 CORE</div>
+      Hola. Soy el orquestador simulado de ANDROID24CREATOR. Describe lo que quieres construir
+      (app, juego, API, PWA) y te mostraré una estructura de ejemplo. Las respuestas son locales.</div>`;
+    return;
+  }
+  box.innerHTML = ST.chat.map(m=>`
+    <div class="msg ${m.role}"><div class="role">${m.role==='user'?'Tú':'MN24 CORE'}</div>${m.text}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function pushChat(role, text){
+  ST.chat.push({role, text});
+  if(ST.chat.length > 40) ST.chat = ST.chat.slice(-30);
+  save(); renderChat();
+}
+
+function simBuild(kind){
+  const templates = {
+    app: `Estructura demo App:
+• frontend/ (React + TypeScript)
+• src/pages, src/components, src/api
+• backend/ (FastAPI)
+• database/schema.sql
+• android/ (Capacitor o WebView)
+• docs/SPEC.md
+Estado: SIMULADO — genera archivos reales en tu entorno local o Replit.`,
+    api: `API stub demo:
+POST /v1/projects
+GET  /v1/health
+POST /v1/ai/generate
+Auth: JWT (pendiente)
+Estado: especificación. Implementar con FastAPI + PostgreSQL.`,
+    pwa: `PWA checklist:
+• manifest.json
+• service-worker.js
+• offline shell
+• icons 192/512
+• HTTPS requerido para instalación
+Estado: preparado en HTML; empaquetar con Capacitor para APK.`
+  };
+  pushChat('ai', templates[kind] || 'Plantilla no encontrada.');
+}
+
+document.getElementById('sendBtn').addEventListener('click', ()=>{
+  const input = document.getElementById('prompt');
+  const t = input.value.trim();
+  if(!t) return;
+  pushChat('user', t);
+  input.value = '';
+  show('builder');
+  setTimeout(()=>{
+    pushChat('ai', `He recibido tu idea: «${t}».\n\nComo prototipo local, te propongo:\n1. Definir especificación (objetivos, usuarios, pantallas).\n2. Arquitectura mínima (frontend + API + datos).\n3. Generar esqueleto de carpetas.\n4. Iterar con agentes simulados.\n\nPara avanzar a código real necesitas backend, modelos de IA y repositorio Git. ¿Quieres que simule la especificación o el esqueleto de archivos?`);
+  }, 600);
+});
+document.getElementById('prompt').addEventListener('keydown', e=>{
+  if(e.key==='Enter') document.getElementById('sendBtn').click();
+});
+
+function clearChat(){ ST.chat = []; save(); renderChat(); }
+
+// init
+renderChat();
+</script>
+</body>
+</html>
